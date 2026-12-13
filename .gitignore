@@ -1,0 +1,44 @@
+# ── 运行时产物（体积大、含目标数据与凭据）────────────────────────
+bin/
+*.exe
+*.exe~
+.nutex/
+
+# Workspace / 日志 / 报告
+logs/
+reports/
+sqlmap-out/
+sqlmaphistory*/
+.gocache/
+.gomod/
+.gopath/
+.gotmp/
+.piptmp/
+.ws-test/
+.ws-ui/
+
+# 本地配置：可能含模型 API Key（config.json 由 daemon 写入 0600 权限）
+config.json
+
+# 文档目录里的运行日志与示例报告（记录了本机绝对路径）
+docs/*.log
+docs/*.err
+docs/aibj-report.json
+docs/demo-report*.json
+
+# 一次性开发脚本（硬编码本机路径，不对外）
+scripts/patch_timing_skill.py
+scripts/verify_map_access.py
+
+# 根目录临时调试文件
+.ev.json
+.rr.txt
+.rendertest*.js
+.scan.js
+.locate.js
+.ui.js
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini

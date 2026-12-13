@@ -1,0 +1,58 @@
+[project]
+name = "nutex-engine"
+version = "0.1.0"
+description = "NUTEX 单目标黑盒 AI 渗透测试引擎"
+requires-python = ">=3.11"
+dependencies = [
+    # HTTP / 代理
+    "httpx[http2]>=0.27",
+    "mitmproxy>=10.4",
+    # 引擎服务
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "websockets>=13",
+    "pydantic>=2.9",
+    # 浏览器
+    "playwright>=1.48",
+    # LLM
+    "litellm>=1.53",
+    "instructor>=1.6",
+    # 存储
+    "sqlite-vec>=0.1.6",
+    "zstandard>=0.23",
+    # 可观测
+    "structlog>=24.4",
+    "typer>=0.13",
+    "rich>=13.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.7", "mypy>=1.13"]
+build = ["pyinstaller>=6.11"]
+
+[project.scripts]
+nutex-engine = "nutex.api.app:serve"
+nutex-cli = "nutex.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nutex"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "ASYNC"]
+# S 类规则里禁用 subprocess/socket 直接调用 —— 强制所有出站流量走 Requester（红线 R2）
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+"nutex/core/requester.py" = ["S"]           # 唯一允许发请求的地方
+"nutex/evidence/oob.py" = ["S"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
