@@ -1,16 +1,16 @@
-# 一键跑一个目标的 nutex 扫描（默认 www.ou99.com）
+# 一键跑一个目标的 nutex 扫描（默认使用 example.com 占位目标）
 #
 # 用法：
-#   pwsh -File scripts\run-ou99.ps1
-#   pwsh -File scripts\run-ou99.ps1 -Target https://www.ou99.com/ -Rps 4 -MaxSteps 30
-#   pwsh -File scripts\run-ou99.ps1 -Cookie "discuz_2132_auth=...; discuz_2132_saltkey=..."
-#   pwsh -File scripts\run-ou99.ps1 -Resume          # 续测已有 workspace（不重新爬）
+#   pwsh -File scripts\run-target.ps1
+#   pwsh -File scripts\run-target.ps1 -Target https://example.com/ -Rps 4 -MaxSteps 30
+#   pwsh -File scripts\run-target.ps1 -Cookie "discuz_2132_auth=...; discuz_2132_saltkey=..."
+#   pwsh -File scripts\run-target.ps1 -Resume          # 续测已有 workspace（不重新爬）
 #
 # 说明：cookie 只用于 /api/session 注入，脚本不会打印它；注入后引擎会先做一次
 # 登录态探针（check_url 默认 /home.php?mod=spacecp），返回 logged_in 才算真登录。
 
 param(
-    [string]$Target = "https://www.ou99.com/",
+    [string]$Target = "https://example.com/",
     [int]$ApiPort = 8898,
     [double]$Rps = 6,
     [int]$MaxPages = 120,

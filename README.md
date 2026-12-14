@@ -288,9 +288,9 @@ planner: {"calls":1,"ok":1,"prompt_tokens":2184,"completion_tokens":2596,
 
 ---
 
-## 真实目标实测（Discuz! X3.5 + Cloudflare）
+## 示例站点实测（Discuz! + CDN 前置）
 
-目标 `https://www.aibj.fun/`，40 页 / 深度 2 / 2 rps / 只做只读探测。
+目标 `https://forum.example.com/`，40 页 / 深度 2 / 2 rps / 只做只读探测。
 
 | 轮次 | 客户端特征 | 结果 |
 |---|---|---|

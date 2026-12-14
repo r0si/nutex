@@ -105,7 +105,7 @@ func NormalizePath(p string) string {
 			continue
 		}
 		// 带扩展名的段：forum-2-1.html → forum-{n}-{n}.html
-		// space-username-小毒物.html → space-username-{v}.html
+		// space-username-用户甲.html → space-username-{v}.html
 		// 整段折叠成 {id} 会把 12 个不同板块页压成一个不可读的通配模板，
 		// 丢掉"这是论坛版块页"的语义，也没法看出它有几个动态位。
 		if m := extSegRe.FindStringSubmatch(seg); m != nil {

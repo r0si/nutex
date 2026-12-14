@@ -349,9 +349,9 @@ v1 的算法（折叠打分表、因果模型、三重验证、假设卡片 sche
 
 ---
 
-## 11. 真实目标实测记录（Discuz! X3.5 + Cloudflare）
+## 11. 示例站点实测记录（Discuz! + CDN 前置）
 
-目标：`https://www.aibj.fun/`（Discuz! X3.5，Cloudflare 前置）
+目标：`https://forum.example.com/`（Discuz!，CDN 前置）
 方式：`-crawl 40 -max-depth 2 -rps 2`，全程只做 L0 只读探测。
 
 ### 11.1 三轮实测，三个结论
@@ -410,7 +410,7 @@ TLS 指纹天生正确，还自带 JS 挑战求解能力。
 | 问题 | 现象 | 修法 |
 |---|---|---|
 | 带扩展名的段被整段折叠 | `forum-14-1.html` → `{id}`，12 个板块页压成一个不可读通配模板 | 保留扩展名，只折叠数字：`forum-{n}-{n}.html` |
-| 中文用户名不折叠 | `space-username-小毒物.html`、`space-username-青梅煮酒.html` 各成独立簇 | 非 ASCII 字符一律折成 `{v}`：`space-username-{v}.html` |
+| 中文用户名不折叠 | `space-username-用户甲.html`、`space-username-用户乙.html` 各成独立簇 | 非 ASCII 字符一律折成 `{v}`：`space-username-{v}.html` |
 
 第二条尤其典型：**只按数字/hex 做归一化的工具，在中国站点上会直接失效**。
 

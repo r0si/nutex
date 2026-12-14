@@ -16,14 +16,14 @@ func cand(class Class, path string) Candidate {
 }
 
 func TestPlanDiscuzCoversDefaultAndLiveTheme(t *testing.T) {
-	plan := Plan("discuz", []string{"comiis_ou99"}, 20)
+	plan := Plan("discuz", []string{"comiis_example"}, 20)
 	paths := map[string]Class{}
 	for _, c := range plan {
 		paths[c.Path] = c.Class
 	}
 	for _, want := range []string{
 		"/template/default/forum/viewthread.htm",
-		"/template/comiis_ou99/forum/viewthread.htm",
+		"/template/comiis_example/forum/viewthread.htm",
 		"/.env",
 		"/config/config_global.php.bak",
 		"/data/install.lock",
@@ -63,12 +63,12 @@ func TestDetectDiscuz(t *testing.T) {
 
 func TestThemesFrom(t *testing.T) {
 	traffic := []model.Exchange{
-		{Req: model.Request{URL: "https://x/template/comiis_ou99/image/a.js"}},
-		{Req: model.Request{URL: "https://x/template/comiis_ou99/image/b.js"}},
+		{Req: model.Request{URL: "https://x/template/comiis_example/image/a.js"}},
+		{Req: model.Request{URL: "https://x/template/comiis_example/image/b.js"}},
 		{Req: model.Request{URL: "https://x/other"}},
 	}
 	got := ThemesFrom(traffic)
-	if len(got) != 1 || got[0] != "comiis_ou99" {
+	if len(got) != 1 || got[0] != "comiis_example" {
 		t.Fatalf("主题还原错误: %v", got)
 	}
 }

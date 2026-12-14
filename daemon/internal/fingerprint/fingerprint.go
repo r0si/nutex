@@ -134,7 +134,7 @@ func Analyze(target string, exchanges []model.Exchange) Asset {
 			headers[strings.ToLower(k)] = v
 		}
 		// 正文按声明的字符集还原：国内站大量用 GBK 输出，
-		// 当 UTF-8 直接读会把 <title> 变成乱码（实测 ou99.com 的标题就是这样丢的），
+		// 当 UTF-8 直接读会把 <title> 变成乱码（实测某 Discuz 站点的标题就是这样丢的），
 		// 而标题是"200 是否回落首页"这类判据的关键依据。
 		body = textx.ToUTF8(base.Resp.Body, headers["content-type"])
 		if ct := strings.ToLower(headers["content-type"]); strings.Contains(ct, "html") || strings.Contains(strings.ToLower(body[:minInt(len(body), 512)]), "<html") {
